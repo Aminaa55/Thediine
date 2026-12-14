@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 import { useCart } from "@/lib/cart";
@@ -15,7 +15,20 @@ const NAV = [
 export function SiteHeader() {
   const { count, ready } = useCart();
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+
+  // Search lives on the menu. From anywhere else, go there with the box ready;
+  // on the menu already, just put the cursor in it.
+  const openSearch = () => {
+    const box = document.getElementById("menu-search") as HTMLInputElement | null;
+    if (box) {
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    router.push("/menu?search=1");
+  };
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -56,6 +69,18 @@ export function SiteHeader() {
           </nav>
 
           <div className="ms-auto flex items-center gap-3">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search the menu"
+              className="flex items-center gap-2 rounded-full border border-ink/20 px-3.5 py-2 text-[14px] text-ink transition-colors hover:border-ink/50"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5.2" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M11 11l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              <span className="hidden sm:inline">Search</span>
+            </button>
             <Link
               href="/cart"
               className="relative flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-[14px] transition-colors hover:border-ink/50"

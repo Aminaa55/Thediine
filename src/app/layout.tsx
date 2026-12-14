@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { GlobalBack } from "@/components/global-back";
 import { SiteFooter } from "@/components/site-footer";
 import { CustomerChrome } from "@/components/customer-chrome";
+import { KahkAnnouncement } from "@/components/kahk-announcement";
 import { RulesProvider } from "@/components/rules-provider";
 import { getRules, getContact, earliestNormalFrom, earliestEventFrom } from "@/lib/settings";
 import { toDateInput } from "@/lib/ordering";
@@ -78,6 +79,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="flex-1">{children}</main>
           <CustomerChrome>
             <SiteFooter contact={contact} />
+            <KahkAnnouncement />
           </CustomerChrome>
         </CartProvider>
         </RulesProvider>

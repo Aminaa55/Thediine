@@ -25,15 +25,48 @@ what remains.
 
 ## The catalogue
 
-À la carte. Every dish is an individual product; there is no buffet package.
+À la carte, plus finger food. Every dish is an individual product; the only
+packages are the three finger food packages, each a product with a fixed price
+for a guest count.
 
 | Category | Products | Price rows |
 |---|---:|---:|
-| Main Courses | 21 | 21 |
-| Side Dishes | 19 | 30 |
+| Main Courses | 25 | 25 |
+| Side Dishes | 20 | 28 |
+| Finger Food | 13 | 21 |
+| Frozen & Ready to Cook | 20 | 20 |
 | Salads | 8 | 8 |
 | Desserts | 23 | 24 |
-| **Total** | **71** | **83** |
+| Kahk | 11 | 11 |
+| **Total** | **120** | **137** |
+
+Finger Food is the menu supplied in November 2026, in two sections. **By the
+kilo & by the piece** is the priced list: nine products, four of them sold by
+filling (salty profiteroles, sambousak, mini soirée buns, and mini pizza by
+topping). **Packages** are three: 50 guests at 40,000 EGP, 70 guests at
+56,000, and the seafood package for 50, 70 or 100 guests at 70,000, 98,000 or
+140,000 (revised December 2026) — each a product at its fixed price whose sections (buns, sticks, cups, kobeba & hawawshi,
+desserts) the customer fills from the finger food pool: the same number per
+section as the package carries, chosen from what the menu pages list for that
+section. Smoked salmon and shrimps are offered only in the seafood package.
+The candy bar carries no prices and is a fourth quoted extra on the event
+journey, beside décor, setup and staff. Nothing in Finger Food follows the
+event guest-count ladder: a customer orders more kilos, or the package sized
+for the table.
+
+Frozen & Ready to Cook is the Arabic "أكل جاهز على التسوية" list, translated:
+twenty priced dishes, sold frozen for the customer to cook — béchamel, lasagna,
+goulash trays, kofta, chicken, hawawshi, kobeba, mombar. The bakes are sold as
+a big tray, the meat and chicken by the kilo, stuffed pigeon as 3 pairs, and
+three dishes by the piece. Sambousak and vegetable spring rolls are on the list
+without a price and are left out until one is given. Several dishes also exist
+on the cooked menu at other prices; the frozen versions are separate products.
+Like Finger Food, nothing here follows the event ladder.
+
+Kahk (December 2026) is sold by the kilo, plus two assorted boxes, and is
+announced to customers once in a pop-up. Price revisions to dishes a deployed
+database already holds are applied once, on the next deployment, by
+`prisma/revisions.ts`; everything else in `bootstrap.ts` still only adds.
 
 Prices and portions are the confirmed revision supplied by the business.
 Seven dishes sell by size rather than at one price — Mahshi, Noodles, Spring
@@ -485,7 +518,7 @@ enforced twice: as the customer answers, and again inside the write.
 ## What the website does
 
 - **Homepage** with the two paths: *Order from The Diine* and *Plan an Event*.
-- **Menu** across all four categories, with a sticky category strip, plus a page
+- **Menu** across all six categories, with a sticky category strip, plus a page
   per category.
 - **Product pages** with required choices, priced variants, allergens, quantity,
   special instructions and Add to Cart. Price updates live; Add to Cart stays

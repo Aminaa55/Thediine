@@ -17,6 +17,7 @@ import { PrismaClient } from "@prisma/client";
 import { ALLERGENS, CATALOGUE } from "./catalogue";
 import { SETTINGS } from "./settings";
 import { GALLERY } from "./gallery-seed";
+import { applyRevisions } from "./revisions";
 import { poundsToPiastres } from "../src/lib/money";
 import { DEFAULT_EVENT_TIERS, MULTIPLIER_SCALE } from "../src/lib/event-pricing";
 
@@ -29,13 +30,30 @@ const added = {
   paymentOptions: 0, servingOptions: 0, menuGroups: 0,
 };
 
+
+/**
+ * A slug names exactly one product. The seed matches on it, so a second entry
+ * with the same slug would silently overwrite the first — and move it to
+ * another category — and the bootstrap would silently skip it.
+ */
+function assertUniqueSlugs() {
+  const seen = new Set<string>();
+  for (const cat of CATALOGUE) {
+    for (const p of cat.products) {
+      if (seen.has(p.slug)) throw new Error(`catalogue: slug "${p.slug}" appears twice`);
+      seen.add(p.slug);
+    }
+  }
+}
+
 async function main() {
+  assertUniqueSlugs();
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL is not set. The database cannot be set up without it.");
   }
 
   console.log("\nSetting up the database for The Diine.");
-  console.log("Only missing data is added. Nothing existing is changed or removed.\n");
+  console.log("Only missing data is added, plus any one-off menu revision not yet applied.\n");
 
   // --- allergens -----------------------------------------------------------
   for (const a of ALLERGENS) {
@@ -113,6 +131,13 @@ async function main() {
   for (const [catIndex, cat] of CATALOGUE.entries()) {
     let category = await prisma.category.findUnique({ where: { slug: cat.slug } });
     if (!category) {
+      // A category added mid-menu — Finger Food sits after Side Dishes — takes
+      // its place in the order, and the categories after it move down one.
+      // Their relative order, which admin may have set, is untouched.
+      await prisma.category.updateMany({
+        where: { sortOrder: { gte: catIndex } },
+        data: { sortOrder: { increment: 1 } },
+      });
       category = await prisma.category.create({
         data: {
           slug: cat.slug, nameEn: cat.name, sortOrder: catIndex,
@@ -188,12 +213,13 @@ async function main() {
             })),
           },
           optionGroups: {
+            // "Choose two buns" is a set; an accompaniment is one choice.
             create: (p.options ?? []).map((g, gi) => ({
               nameEn: g.name,
-              type: "SINGLE" as const,
-              isRequired: true,
-              minSelect: 1,
-              maxSelect: 1,
+              type: (g.pick?.max ?? 1) > 1 ? ("MULTI" as const) : ("SINGLE" as const),
+              isRequired: (g.pick?.min ?? 1) > 0,
+              minSelect: g.pick?.min ?? 1,
+              maxSelect: g.pick?.max ?? 1,
               sortOrder: gi,
               choices: {
                 // Confirmed: included accompaniments add nothing.
@@ -225,11 +251,21 @@ async function main() {
         const allergenId = allergenIds.get(slug);
         if (!allergenId) throw new Error(`${p.slug}: unknown allergen "${slug}"`);
         await prisma.productAllergen.create({
-          data: { productId: product.id, allergenId, reviewed: false },
+          data: { productId: product.id, allergenId, reviewed: p.allergensReviewed ?? false },
         });
         added.allergenTags++;
       }
     }
+  }
+
+  // --- one-off menu revisions ----------------------------------------------
+  // The single exception to "never overwrite": a price list the business has
+  // revised, applied once to the dishes it names. See revisions.ts.
+  const revised = await applyRevisions(prisma);
+  if (revised.length) {
+    console.log("Menu revision applied:");
+    for (const line of revised) console.log(`  ${line}`);
+    console.log("");
   }
 
   // --- the photographs -----------------------------------------------------

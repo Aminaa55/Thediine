@@ -7,7 +7,7 @@ import { validateEvent } from "@/lib/ordering";
 import { useRules } from "./rules-provider";
 import { formatEGP } from "@/lib/money";
 import { formatMultiplier } from "@/lib/event-pricing";
-import { EventExtras, chosenExtras } from "./event-extras";
+import { EventExtras, QuotedBadge, chosenExtras } from "./event-extras";
 import type { ResolvedCart } from "@/app/actions";
 
 /**
@@ -181,16 +181,17 @@ export function EventRequestSection({
         )}
       </div>
 
-      {/* 3 — the extras */}
+      {/* 3 — the quotation requests, framed apart from the food */}
       <div className="px-6 py-7 sm:px-8">
+        <div className="rounded-sm border-2 border-dashed border-gold/50 bg-cream px-5 py-5">
         <h3 className="text-[11px] uppercase tracking-widest text-ink-faint">
-          Anything else for the day?
+          Quotation requests · priced separately
         </h3>
         {extras.length === 0 ? (
           <p className="mt-3 text-[16px] text-ink-soft">
-            Nothing requested.{" "}
+            None.{" "}
             <button type="button" onClick={() => setEditing(true)} className="link-sweep">
-              Add table décor, setup or staff
+              Request a quote for table décor, setup, staff or a candy bar
             </button>
           </p>
         ) : (
@@ -199,15 +200,16 @@ export function EventRequestSection({
               {extras.map((x) => (
                 <li
                   key={x}
-                  className="rounded-full border border-gold/45 bg-gold-pale/40 px-4 py-1.5 text-[14.5px] text-ink"
+                  className="flex items-center gap-2.5 rounded-full border border-gold/45 bg-gold-pale/40 py-1.5 pe-1.5 ps-4 text-[14.5px] text-ink"
                 >
                   {x}
+                  <QuotedBadge />
                 </li>
               ))}
             </ul>
             <p className="mt-3.5 text-[14px] text-ink-soft">
-              We will quote each one when we confirm your event. Nothing here is added to
-              your total.{" "}
+              No set price. We send a quotation for each with your event confirmation — none of
+              it is in the food subtotal below.{" "}
               <button type="button" onClick={() => setEditing(true)} className="link-sweep">
                 Change
               </button>
@@ -219,6 +221,7 @@ export function EventRequestSection({
             {event.extrasNotes}
           </p>
         )}
+        </div>
 
         <div className="mt-7 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-6">
           <span className="font-display text-[19px] font-semibold text-ink">Food subtotal</span>
@@ -228,7 +231,7 @@ export function EventRequestSection({
         </div>
         {/*
           The food subtotal is the event price of the dishes at this guest count.
-          Décor, setup and staff are quoted separately and are not in it.
+          Décor, setup, staff and the candy bar are quoted separately and are not in it.
         */}
         {scaledTier?.multiplierBp != null && cart.guestCount !== null && (
           <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">
@@ -238,7 +241,7 @@ export function EventRequestSection({
             count above and this recalculates.
           </p>
         )}
-        <p className="mt-1.5 text-[14px] text-ink-faint">Extras are quoted separately.</p>
+        <p className="mt-1.5 text-[14px] text-ink-faint">Food only. Quotation requests are priced separately.</p>
 
         {/* Goes to the event's own review; it never joins the normal order. */}
         <Link
