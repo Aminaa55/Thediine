@@ -26,26 +26,26 @@ what remains.
 ## The catalogue
 
 À la carte, plus finger food. Every dish is an individual product; the only
-packages are the three finger food packages, each a product with a fixed price
+packages are the five finger food packages, each a product with a fixed price
 for a guest count.
 
 | Category | Products | Price rows |
 |---|---:|---:|
 | Main Courses | 25 | 25 |
 | Side Dishes | 20 | 28 |
-| Finger Food | 13 | 21 |
+| Finger Food | 15 | 21 |
 | Frozen & Ready to Cook | 20 | 20 |
 | Salads | 8 | 8 |
 | Desserts | 23 | 24 |
 | Kahk | 11 | 11 |
-| **Total** | **120** | **137** |
+| **Total** | **122** | **137** |
 
 Finger Food is the menu supplied in November 2026, in two sections. **By the
 kilo & by the piece** is the priced list: nine products, four of them sold by
 filling (salty profiteroles, sambousak, mini soirée buns, and mini pizza by
-topping). **Packages** are three: 50 guests at 40,000 EGP, 70 guests at
-56,000, and the seafood package for 50, 70 or 100 guests at 70,000, 98,000 or
-140,000 (revised December 2026) — each a product at its fixed price whose sections (buns, sticks, cups, kobeba & hawawshi,
+topping). **Packages** are five: 50 guests at 40,000 EGP, 70 guests at
+56,000, and three seafood packages, for 50, 70 and 100 guests at 70,000, 98,000
+and 140,000 (split into separate packages in December 2026) — each a product at its fixed price whose sections (buns, sticks, cups, kobeba & hawawshi,
 desserts) the customer fills from the finger food pool: the same number per
 section as the package carries, chosen from what the menu pages list for that
 section. Smoked salmon and shrimps are offered only in the seafood package.

@@ -32,7 +32,11 @@ type Touch = {
   after?: string;
 };
 
-type Revision = { id: string; touch: Touch[] };
+/**
+ * `retire` archives dishes no longer sold, never deleting them, so past orders
+ * still read correctly. Archived dishes leave the customer menu.
+ */
+type Revision = { id: string; touch: Touch[]; retire?: string[] };
 
 export const REVISIONS: Revision[] = [
   {
@@ -75,7 +79,6 @@ export const REVISIONS: Revision[] = [
       { slug: "meat-shawerma-kilo", after: "chicken-shawerma-kilo" },
       { slug: "finger-food-package-50", text: true },
       { slug: "finger-food-package-70", text: true },
-      { slug: "finger-food-package-70-seafood", text: true, unit: true },
       // frozen & ready to cook
       { slug: "frozen-macaroni-bechamel", unit: true },
       { slug: "frozen-lasagna-minced-meat", unit: true },
@@ -100,6 +103,18 @@ export const REVISIONS: Revision[] = [
       { slug: "profiteroles-caramel-custard" },
       { slug: "cloud-cake", unit: true },
     ],
+  },
+  {
+    // The seafood package, sold until now as one dish with three sizes, becomes
+    // three packages of its own: 50, 70 and 100 guests. Bootstrap adds them;
+    // this places them after the 70-guest package and retires the old one.
+    id: "2026-12-seafood-packages",
+    touch: [
+      { slug: "finger-food-package-seafood-50", after: "finger-food-package-70" },
+      { slug: "finger-food-package-seafood-70", after: "finger-food-package-seafood-50" },
+      { slug: "finger-food-package-seafood-100", after: "finger-food-package-seafood-70" },
+    ],
+    retire: ["finger-food-package-70-seafood"],
   },
 ];
 
@@ -126,6 +141,13 @@ export async function applyRevisions(db: PrismaClient): Promise<string[]> {
         for (const t of rev.touch) {
           const line = await touch(tx as unknown as PrismaClient, t);
           if (line) log.push(`${rev.id}: ${line}`);
+        }
+        for (const slug of rev.retire ?? []) {
+          const { count } = await tx.product.updateMany({
+            where: { slug, archivedAt: null },
+            data: { archivedAt: new Date(), isAvailable: false },
+          });
+          if (count) log.push(`${rev.id}: ${slug} retired`);
         }
         await tx.setting.create({ data: { key, value: new Date().toISOString() } });
       },
