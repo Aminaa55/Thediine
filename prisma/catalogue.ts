@@ -67,6 +67,8 @@ export type SeedProduct = {
   variants?: Variant[];
   options?: OptionGroup[];
   allergens?: string[];
+  /** The business has confirmed the allergen tags; they land reviewed. */
+  allergensReviewed?: boolean;
   note?: string;
   eventPricing?: SeedEventPricing;
 };
@@ -256,7 +258,6 @@ export const CATALOGUE: SeedCategory[] = [
         unit: "Serves 10–12",
         allergens: ["nuts"],
         options: [{ name: "Served with", choices: RICE_3 }],
-        note: "Accompaniments and allergens copied from Roast Fakhda. Confirm they match.",
       },
       {
         slug: "roast-turkey",
@@ -516,7 +517,7 @@ export const CATALOGUE: SeedCategory[] = [
         slug: "cream-spinach-chicken",
         name: "Cream Spinach with Chicken",
         price: 1000,
-        note: "Was sold in two sizes; now one price, 1,000. Confirm the portion.",
+        unit: "Serves 8–10",
         allergens: ["dairy"],
       },
       {
@@ -553,7 +554,7 @@ export const CATALOGUE: SeedCategory[] = [
         slug: "negresco",
         name: "Negresco",
         price: 1000,
-        note: "Was sold in two sizes; now one price, 1,000. Confirm the portion.",
+        unit: "Serves 8–10",
         allergens: ["dairy", "gluten"],
       },
       {
@@ -594,12 +595,14 @@ export const CATALOGUE: SeedCategory[] = [
         slug: "cannelloni",
         name: "Cannelloni",
         price: 1100,
+        unit: "Serves 6–8",
         allergens: ["dairy", "gluten"],
       },
       {
         slug: "artichoke-mushroom-rose",
         name: "Artichoke & Mushroom in Rosé Sauce",
         price: 1000,
+        unit: "Serves 6–8",
         allergens: ["dairy"],
       },
     ],
@@ -1067,19 +1070,19 @@ export const CATALOGUE: SeedCategory[] = [
   },
   {
     // New for the season. Sold by the kilo, so none of it follows the event
-    // ladder. Allergens are tagged from the names only and land unreviewed.
+    // ladder. Allergens were tagged from the names and confirmed by the owner.
     slug: "kahk",
     name: "Kahk",
     products: [
-      { slug: "kahk-plain", name: "Plain Kahk", price: 1000, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-malban", name: "Kahk with Malban", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-agwa", name: "Kahk with Agwa", description: "Filled with dates.", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-agameya", name: "Kahk with Agameya", description: "Honey-nut filling.", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy", "nuts"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-ein-gamal", name: "Kahk Ein Gamal", price: 1400, unit: "1 kg", allergens: ["gluten", "dairy", "nuts"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "ghorayeba", name: "Ghorayeba", description: "Butter shortbread.", price: 850, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "petit-four", name: "Petit Four", price: 850, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-biscuits", name: "Biscuits", price: 700, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
-      { slug: "kahk-chocolate-biscuits", name: "Chocolate Biscuits", price: 800, unit: "1 kg", allergens: ["gluten", "dairy"], eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-plain", name: "Plain Kahk", price: 1000, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-malban", name: "Kahk with Malban", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-agwa", name: "Kahk with Agwa", description: "Filled with dates.", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-agameya", name: "Kahk with Agameya", description: "Honey-nut filling.", price: 1200, unit: "1 kg", allergens: ["gluten", "dairy", "nuts"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-ein-gamal", name: "Kahk Ein Gamal", price: 1400, unit: "1 kg", allergens: ["gluten", "dairy", "nuts"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "ghorayeba", name: "Ghorayeba", description: "Butter shortbread.", price: 850, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "petit-four", name: "Petit Four", price: 850, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-biscuits", name: "Biscuits", price: 700, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
+      { slug: "kahk-chocolate-biscuits", name: "Chocolate Biscuits", price: 800, unit: "1 kg", allergens: ["gluten", "dairy"], allergensReviewed: true, eventPricing: KAHK_FOR_EVENTS },
       {
         slug: "assorted-kahk-box-1kg",
         name: "Assorted Kahk Box, 1 kg",
@@ -1087,6 +1090,7 @@ export const CATALOGUE: SeedCategory[] = [
         price: 1100,
         unit: "1 kg",
         allergens: ["gluten", "dairy", "nuts"],
+        allergensReviewed: true,
         eventPricing: KAHK_FOR_EVENTS,
       },
       {
@@ -1096,6 +1100,7 @@ export const CATALOGUE: SeedCategory[] = [
         price: 1500,
         unit: "1.5 kg",
         allergens: ["gluten", "dairy", "nuts"],
+        allergensReviewed: true,
         eventPricing: KAHK_FOR_EVENTS,
       },
     ],

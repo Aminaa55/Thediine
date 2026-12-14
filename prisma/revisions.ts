@@ -53,10 +53,10 @@ export const REVISIONS: Revision[] = [
       { slug: "kofta-dawood-basha", after: "lasagna" },
       // side dishes
       { slug: "mahshi" },
-      { slug: "cream-spinach-chicken", text: true },
+      { slug: "cream-spinach-chicken", text: true, unit: true },
       { slug: "eggplant-rolls-avocado-mozzarella" },
       { slug: "rokak-cones" },
-      { slug: "negresco", text: true },
+      { slug: "negresco", text: true, unit: true },
       { slug: "kobeba" },
       { slug: "hawawshi", text: true },
       { slug: "mini-hawawshi", text: true },
@@ -252,7 +252,7 @@ async function touch(db: PrismaClient, t: Touch): Promise<string | null> {
     const allergen = await db.allergen.findUnique({ where: { slug } });
     if (!allergen) throw new Error(`${p.slug}: unknown allergen "${slug}"`);
     await db.productAllergen.create({
-      data: { productId: existing.id, allergenId: allergen.id, reviewed: false },
+      data: { productId: existing.id, allergenId: allergen.id, reviewed: p.allergensReviewed ?? false },
     });
   }
 

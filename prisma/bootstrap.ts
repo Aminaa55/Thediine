@@ -251,7 +251,7 @@ async function main() {
         const allergenId = allergenIds.get(slug);
         if (!allergenId) throw new Error(`${p.slug}: unknown allergen "${slug}"`);
         await prisma.productAllergen.create({
-          data: { productId: product.id, allergenId, reviewed: false },
+          data: { productId: product.id, allergenId, reviewed: p.allergensReviewed ?? false },
         });
         added.allergenTags++;
       }
