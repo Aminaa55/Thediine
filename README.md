@@ -31,20 +31,21 @@ for a guest count.
 
 | Category | Products | Price rows |
 |---|---:|---:|
-| Main Courses | 21 | 21 |
-| Side Dishes | 19 | 30 |
-| Finger Food | 12 | 21 |
+| Main Courses | 25 | 25 |
+| Side Dishes | 20 | 28 |
+| Finger Food | 13 | 21 |
 | Frozen & Ready to Cook | 20 | 20 |
 | Salads | 8 | 8 |
 | Desserts | 23 | 24 |
-| **Total** | **103** | **124** |
+| Kahk | 11 | 11 |
+| **Total** | **120** | **137** |
 
 Finger Food is the menu supplied in November 2026, in two sections. **By the
 kilo & by the piece** is the priced list: nine products, four of them sold by
 filling (salty profiteroles, sambousak, mini soirée buns, and mini pizza by
-topping). **Packages** are the three packages supplied — 50 guests at 20,000
-EGP, 70 guests at 50,000, and 70 guests with seafood at 60,000 — each a product
-at its fixed price whose sections (buns, sticks, cups, kobeba & hawawshi,
+topping). **Packages** are three: 50 guests at 40,000 EGP, 70 guests at
+56,000, and the seafood package for 50, 70 or 100 guests at 70,000, 98,000 or
+140,000 (revised December 2026) — each a product at its fixed price whose sections (buns, sticks, cups, kobeba & hawawshi,
 desserts) the customer fills from the finger food pool: the same number per
 section as the package carries, chosen from what the menu pages list for that
 section. Smoked salmon and shrimps are offered only in the seafood package.
@@ -61,6 +62,11 @@ three dishes by the piece. Sambousak and vegetable spring rolls are on the list
 without a price and are left out until one is given. Several dishes also exist
 on the cooked menu at other prices; the frozen versions are separate products.
 Like Finger Food, nothing here follows the event ladder.
+
+Kahk (December 2026) is sold by the kilo, plus two assorted boxes, and is
+announced to customers once in a pop-up. Price revisions to dishes a deployed
+database already holds are applied once, on the next deployment, by
+`prisma/revisions.ts`; everything else in `bootstrap.ts` still only adds.
 
 Prices and portions are the confirmed revision supplied by the business.
 Seven dishes sell by size rather than at one price — Mahshi, Noodles, Spring

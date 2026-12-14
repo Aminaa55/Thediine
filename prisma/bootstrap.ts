@@ -17,6 +17,7 @@ import { PrismaClient } from "@prisma/client";
 import { ALLERGENS, CATALOGUE } from "./catalogue";
 import { SETTINGS } from "./settings";
 import { GALLERY } from "./gallery-seed";
+import { applyRevisions } from "./revisions";
 import { poundsToPiastres } from "../src/lib/money";
 import { DEFAULT_EVENT_TIERS, MULTIPLIER_SCALE } from "../src/lib/event-pricing";
 
@@ -52,7 +53,7 @@ async function main() {
   }
 
   console.log("\nSetting up the database for The Diine.");
-  console.log("Only missing data is added. Nothing existing is changed or removed.\n");
+  console.log("Only missing data is added, plus any one-off menu revision not yet applied.\n");
 
   // --- allergens -----------------------------------------------------------
   for (const a of ALLERGENS) {
@@ -255,6 +256,16 @@ async function main() {
         added.allergenTags++;
       }
     }
+  }
+
+  // --- one-off menu revisions ----------------------------------------------
+  // The single exception to "never overwrite": a price list the business has
+  // revised, applied once to the dishes it names. See revisions.ts.
+  const revised = await applyRevisions(prisma);
+  if (revised.length) {
+    console.log("Menu revision applied:");
+    for (const line of revised) console.log(`  ${line}`);
+    console.log("");
   }
 
   // --- the photographs -----------------------------------------------------
