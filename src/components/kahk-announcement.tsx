@@ -91,8 +91,7 @@ export function KahkAnnouncement() {
           Kahk is here
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-          Plain, malban, agwa, agameya and ein gamal kahk, ghorayeba, petit four
-          and biscuits, by the kilo. Or try an assorted box of 1 kg or 1.5 kg.
+          By the kilo, or in assorted boxes.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
