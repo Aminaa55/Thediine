@@ -152,6 +152,15 @@ const DESSERT_BITES_AND_CUPS = [
   "Mini tiramisu cups",
 ];
 
+/** The seafood package comes in three sizes, each its own package; the choices are the same. */
+const SEAFOOD_PACKAGE_OPTIONS: OptionGroup[] = [
+  { name: "Buns", choices: BUNS_WITH_SEAFOOD, pick: { min: 3, max: 3 } },
+  { name: "Sticks", choices: STICKS_WITH_SEAFOOD, pick: { min: 3, max: 3 } },
+  { name: "Cups", choices: CUPS },
+  { name: "Kobeba & hawawshi", choices: KOBEBA_AND_HAWAWSHI, pick: { min: 2, max: 2 } },
+  { name: "Desserts", choices: DESSERT_BITES_AND_CUPS, pick: { min: 4, max: 4 } },
+];
+
 /**
  * Finger food is sold by the kilo, by the piece, or as a package for a guest
  * count. None of it follows the event ladder: for an event the customer orders
@@ -771,23 +780,40 @@ export const CATALOGUE: SeedCategory[] = [
         eventPricing: FLAT_FOR_EVENTS,
       },
       {
-        slug: "finger-food-package-70-seafood",
+        slug: "finger-food-package-seafood-50",
         groups: ["Packages"],
-        name: "Finger Food Package with Seafood",
+        name: "Finger Food Package with Seafood for 50 Guests",
         description:
-          "Savoury and sweet finger food for 50, 70 or 100 guests, with smoked salmon and shrimps on the menu: 6–8 savoury pieces and 3–5 desserts each. Choose three buns, three sticks, one cup, two from the kobeba & hawawshi, and four desserts. Always in: mini bites in all four fillings — basterma with Kiri, blue cheese with Kiri, hot dog, and white cheese with mint.",
-        variants: [
-          { name: "For 50 guests", price: 70000 },
-          { name: "For 70 guests", price: 98000 },
-          { name: "For 100 guests", price: 140000 },
-        ],
-        options: [
-          { name: "Buns", choices: BUNS_WITH_SEAFOOD, pick: { min: 3, max: 3 } },
-          { name: "Sticks", choices: STICKS_WITH_SEAFOOD, pick: { min: 3, max: 3 } },
-          { name: "Cups", choices: CUPS },
-          { name: "Kobeba & hawawshi", choices: KOBEBA_AND_HAWAWSHI, pick: { min: 2, max: 2 } },
-          { name: "Desserts", choices: DESSERT_BITES_AND_CUPS, pick: { min: 4, max: 4 } },
-        ],
+          "Savoury and sweet finger food for 50 guests, with smoked salmon and shrimps on the menu: 6–8 savoury pieces and 3–5 desserts each. Choose three buns, three sticks, one cup, two from the kobeba & hawawshi, and four desserts. Always in: mini bites in all four fillings — basterma with Kiri, blue cheese with Kiri, hot dog, and white cheese with mint.",
+        price: 70000,
+        unit: "For 50 guests",
+        options: SEAFOOD_PACKAGE_OPTIONS,
+        allergens: ["seafood", "fish"],
+        note: "Seafood and fish apply to the smoked salmon and shrimp choices; everything else depends on what is chosen.",
+        eventPricing: FLAT_FOR_EVENTS,
+      },
+      {
+        slug: "finger-food-package-seafood-70",
+        groups: ["Packages"],
+        name: "Finger Food Package with Seafood for 70 Guests",
+        description:
+          "Savoury and sweet finger food for 70 guests, with smoked salmon and shrimps on the menu: 6–8 savoury pieces and 3–5 desserts each. Choose three buns, three sticks, one cup, two from the kobeba & hawawshi, and four desserts. Always in: mini bites in all four fillings — basterma with Kiri, blue cheese with Kiri, hot dog, and white cheese with mint.",
+        price: 98000,
+        unit: "For 70 guests",
+        options: SEAFOOD_PACKAGE_OPTIONS,
+        allergens: ["seafood", "fish"],
+        note: "Seafood and fish apply to the smoked salmon and shrimp choices; everything else depends on what is chosen.",
+        eventPricing: FLAT_FOR_EVENTS,
+      },
+      {
+        slug: "finger-food-package-seafood-100",
+        groups: ["Packages"],
+        name: "Finger Food Package with Seafood for 100 Guests",
+        description:
+          "Savoury and sweet finger food for 100 guests, with smoked salmon and shrimps on the menu: 6–8 savoury pieces and 3–5 desserts each. Choose three buns, three sticks, one cup, two from the kobeba & hawawshi, and four desserts. Always in: mini bites in all four fillings — basterma with Kiri, blue cheese with Kiri, hot dog, and white cheese with mint.",
+        price: 140000,
+        unit: "For 100 guests",
+        options: SEAFOOD_PACKAGE_OPTIONS,
         allergens: ["seafood", "fish"],
         note: "Seafood and fish apply to the smoked salmon and shrimp choices; everything else depends on what is chosen.",
         eventPricing: FLAT_FOR_EVENTS,
