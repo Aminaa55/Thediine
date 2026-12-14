@@ -480,11 +480,11 @@ export const CATALOGUE: SeedCategory[] = [
         description: "Eggplant, zucchini, pepper, onion, potatoes, tomatoes.",
         unit: "1 kg / serves 5",
         variants: [
-          { name: "Warak 3enab", price: 500 },
+          { name: "Warak 3enab", price: 600 },
           { name: "Kromb", price: 500 },
           { name: "Mixed — eggplant, green pepper, zucchini & tomato", price: 500 },
           { name: "Onion", price: 500 },
-          { name: "Stuffed potato with minced meat", price: 500 },
+          { name: "Stuffed potato with minced meat", price: 700 },
         ],
       },
       {
